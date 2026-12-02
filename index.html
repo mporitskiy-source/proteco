@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ПРОТЭКО — корма для рыб | Научно обоснованные рецептуры</title>
+    <meta name="description" content="ПРОТЭКО — производитель профессиональных кормов для рыб. Научно обоснованные рецептуры, подтверждённые исследованиями. Научная библиотека с переводами работ.">
+    <style>
+        :root {
+            --primary: #0d5c63;
+            --primary-dark: #083f44;
+            --accent: #1ea896;
+            --bg: #f3f8f7;
+            --text: #1b2a2c;
+            --muted: #5a6c6e;
+            --card: #ffffff;
+            --border: #dde8e6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* ==== ШАПКА ==== */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+            padding: 70px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        header::after {
+            content: "";
+            position: absolute;
+            right: -80px; bottom: -80px;
+            width: 320px; height: 320px;
+            background: rgba(30,168,150,0.18);
+            border-radius: 50%;
+        }
+        .logo-row {
+            display: flex; align-items: center; gap: 14px; margin-bottom: 25px;
+        }
+        .logo-mark {
+            width: 54px; height: 54px;
+            background: #fff; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px; flex-shrink: 0;
+            color: var(--primary); font-weight: 800;
+        }
+        .logo-text { font-size: 24px; font-weight: 800; letter-spacing: 1.5px; }
+        .logo-sub {
+            font-size: 12px; opacity: 0.75; letter-spacing: 2px;
+            text-transform: uppercase; margin-top: 2px;
+        }
+        header h1 {
+            font-size: 40px; line-height: 1.15; margin-bottom: 16px;
+            max-width: 720px; position: relative; z-index: 1;
+        }
+        header p.lead {
+            font-size: 18px; opacity: 0.92; max-width: 620px;
+            position: relative; z-index: 1;
+        }
+
+        /* ==== СЕКЦИИ ==== */
+        section { padding: 60px 0; }
+        .section-title { font-size: 28px; margin-bottom: 8px; color: var(--primary-dark); }
+        .section-sub { color: var(--muted); margin-bottom: 36px; font-size: 15px; }
+
+        /* ==== О КОМПАНИИ ==== */
+        .about-block {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 32px;
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.75;
+        }
+        .about-block p + p { margin-top: 14px; }
+        .about-block strong { color: var(--primary-dark); }
+
+        /* ==== БИБЛИОТЕКА ==== */
+        .library-section {
+            background: #fff;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .lib-controls {
+            display: flex; gap: 12px; flex-wrap: wrap;
+            margin-bottom: 28px; align-items: center;
+        }
+        .search-box {
+            flex: 1; min-width: 220px;
+            padding: 11px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px; font-size: 14px;
+            background: var(--bg); color: var(--text);
+            outline: none; transition: border-color 0.2s;
+        }
+        .search-box:focus { border-color: var(--accent); }
+        .filter-btn {
+            padding: 10px 16px;
+            border: 1px solid var(--border);
+            background: var(--bg); color: var(--muted);
+            border-radius: 10px; cursor: pointer;
+            font-size: 13px; font-weight: 600;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover { border-color: var(--accent); color: var(--primary); }
+        .filter-btn.active {
+            background: var(--primary); color: #fff; border-color: var(--primary);
+        }
+
+        .library {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .paper {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 14px; padding: 22px;
+            display: flex; flex-direction: column;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .paper:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(30,168,150,0.14);
+        }
+        .paper-meta {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 12px; color: var(--muted);
+            margin-bottom: 10px; flex-wrap: wrap;
+        }
+        .badge {
+            background: #e2f4f1; color: var(--primary);
+            padding: 3px 10px; border-radius: 20px;
+            font-weight: 600; font-size: 12px;
+        }
+        .paper h3 { font-size: 16px; line-height: 1.4; margin-bottom: 8px; color: var(--text); }
+        .paper .authors {
+            font-size: 13px; color: var(--muted);
+            font-style: italic; margin-bottom: 4px;
+        }
+        .paper .source {
+            font-size: 12px; color: var(--muted);
+            margin-bottom: 12px;
+        }
+        .paper .abstract {
+            font-size: 13px; color: var(--muted);
+            margin-bottom: 18px; flex: 1;
+        }
+        .paper-actions {
+            display: flex; gap: 8px; flex-wrap: wrap;
+            margin-top: auto;
+        }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 7px; padding: 10px 15px;
+            border-radius: 10px; font-size: 13px;
+            font-weight: 600; text-decoration: none;
+            transition: all 0.2s;
+            flex: 1; min-width: 130px;
+        }
+        .btn-download { background: var(--primary); color: #fff; }
+        .btn-download:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        .btn-source {
+            background: transparent; color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
+        .btn-source:hover { background: var(--primary); color: #fff; }
+        .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+        .no-results {
+            grid-column: 1/-1; text-align: center;
+            padding: 40px; color: var(--muted); font-size: 15px;
+        }
+
+        /* ==== КОНТАКТЫ ==== */
+        .contact-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #fff;
+        }
+        .contact-section .section-title { color: #fff; }
+        .contact-section .section-sub { color: rgba(255,255,255,0.8); }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+        .contact-item h4 {
+            font-size: 13px; text-transform: uppercase;
+            letter-spacing: 1px; opacity: 0.7; margin-bottom: 6px;
+        }
+        .contact-item a, .contact-item span {
+            color: #fff; text-decoration: none;
+            font-size: 16px; font-weight: 500;
+        }
+        .contact-item a:hover { text-decoration: underline; }
+
+        /* ==== ПОДВАЛ ==== */
+        footer {
+            background: #0a2427; color: #8ba9a6;
+            padding: 28px 0; text-align: center; font-size: 13px;
+        }
+        footer a { color: var(--accent); text-decoration: none; }
+
+        /* ==== АДАПТИВ ==== */
+        @media (max-width: 640px) {
+            header { padding: 50px 0 40px; }
+            header h1 { font-size: 28px; }
+            header p.lead { font-size: 16px; }
+            section { padding: 45px 0; }
+            .section-title { font-size: 23px; }
+            .btn { min-width: 100%; }
+            .about-block { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ШАПКА ===== -->
+    <header>
+        <div class="container">
+            <div class="logo-row">
+                <div class="logo-mark">П</div>
+                <div>
+                    <div class="logo-text">ПРОТЭКО</div>
+                    <div class="logo-sub">корма для рыб</div>
+                </div>
+            </div>
+            <h1>Профессиональные корма для рыб на основе научных исследований</h1>
+            <p class="lead">
+                ПРОТЭКО разрабатывает и производит сбалансированные корма для аквакультуры
+                и декоративного рыбоводства. Каждая рецептура подтверждена
+                независимыми научными работами.
+            </p>
+        </div>
+    </header>
+
+    <!-- ===== О КОМПАНИИ ===== -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">О компании ПРОТЭКО</h2>
+            <p class="section-sub">Производство кормов для рыб полного цикла</p>
+
+            <div class="about-block">
+                <p>
+                    <strong>ПРОТЭКО</strong> — российский производитель кормов для рыб.
+                    Мы специализируемся на разработке и производстве сбалансированных
+                    кормов для аквакультуры, товарного рыбоводства и декоративных рыб.
+                </p>
+                <p>
+                    Наши рецептуры создаются на основе <strong>актуальных научных исследований</strong>.
+                    Мы изучаем работы профильных институтов и адаптируем проверенные
+                    методики под реальные условия выращивания. Все ключевые решения
+                    по составу корма подтверждены публикациями — с ними можно
+                    ознакомиться в разделе «Научная библиотека».
+                </p>
+                <p>
+                    Производство полного цикла: от разработки рецептуры и подбора
+                    сырья до фасовки и логистики. Контроль качества на каждом этапе.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== НАУЧНАЯ БИБЛИОТЕКА ===== -->
+    <section class="library-section" id="library">
+        <div class="container">
+            <h2 class="section-title">Научная библиотека ПРОТЭКО</h2>
+            <p class="section-sub">
+                Исследования, на которых основаны наши рецептуры. Скачайте переведённый PDF
+                или перейдите к первоисточнику.
+            </p>
+
+            <div class="lib-controls">
+                <input type="text" id="search" class="search-box" placeholder="Поиск по названию или автору...">
+                <button class="filter-btn active" data-filter="all">Все</button>
+            </div>
+
+            <div class="library" id="library-grid"></div>
+        </div>
+    </section>
+
+    <!-- ===== КОНТАКТЫ ===== -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Связаться с ПРОТЭКО</h2>
+            <p class="section-sub">Запросите коммерческое предложение или образцы</p>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <h4>Email</h4>
+                    <a href="mailto:info@proteko.ru">info@proteko.ru</a>
+                </div>
+                <div class="contact-item">
+                    <h4>Телефон</h4>
+                    <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+                </div>
+                <div class="contact-item">
+                    <h4>Адрес</h4>
+                    <span>г. Москва, ул. Примерная, 1</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            © 2025 ПРОТЭКО. Все права защищены. ·
+            <a href="mailto:info@proteko.ru">Написать нам</a>
+        </div>
+    </footer>
+
+    <script>
+    /* =====================================================
+       ДАННЫЕ НАУЧНЫХ РАБОТ ПРОТЭКО
+       ===================================================== */
+    const papers = [
+        {
+            title: "Влияние белкового состава корма на прирост биомассы карпа",
+            authors: "Петров А.В., Сидорова Е.Н.",
+            year: 2022,
+            category: "Аквакультура",
+            source: "Журнал «Аквакультура», 2022, №3",
+            abstract: "Исследование зависимости скорости роста карпа от уровня и качества белка в стартовых кормах. Приведены оптимальные пропорции протеина.",
+            pdfFile: "docs/petrov-2022-protein-carp.pdf",
+            pdfName: "ПРОТЭКО-Петров-2022-белок-карп.pdf",
+            sourceUrl: "https://elibrary.ru/item.asp?id=00000001"
+        },
+        {
+            title: "Выживаемость молоди осетровых при разных режимах кормления",
+            authors: "Кузнецов М.И. и др.",
+            year: 2021,
+            category: "Ихтиология",
+            source: "Вестник рыбного хозяйства, 2021, №7",
+            abstract: "Сравнение схем кормления и их влияния на выживаемость молоди осетровых в условиях УЗВ.",
+            pdfFile: "docs/kuznetsov-2021-sturgeon.pdf",
+            pdfName: "ПРОТЭКО-Кузнецов-2021-осетровые.pdf",
+            sourceUrl: "https://elibrary.ru/item.asp?id=00000002"
+        },
+        {
+            title: "Оптимизация жирнокислотного профиля кормов для лососёвых",
+            authors: "Смирнова О.П., Жуков Д.А.",
+            year: 2023,
+            category: "Кормление",
+            source: "Рыбное хозяйство, 2023, №2",
+            abstract: "Влияние соотношения Омега-3/Омега-6 на здоровье и товарные качества лососёвых при садковом выращивании.",
+            pdfFile: "docs/smirnova-2023-lipids-salmon.pdf",
+            pdfName: "ПРОТЭКО-Смирнова-2023-лососевые.pdf",
+            sourceUrl: "https://elibrary.ru/item.asp?id=00000003"
+        },
+        {
+            title: "Экономическая эффективность кормов с пробиотиками в прудовом хозяйстве",
+            authors: "Орлов С.С.",
+            year: 2020,
+            category: "Аквакультура",
+            source: "Экономика АПК, 2020, №11",
+            abstract: "Оценка прироста рентабельности при использовании пробиотических добавок в кормах для карпа.",
+            pdfFile: "docs/orlov-2020-probiotics.pdf",
+            pdfName: "ПРОТЭКО-Орлов-2020-пробиотики.pdf",
+            sourceUrl: "https://elibrary.ru/item.asp?id=00000004"
+        },
+        {
+            title: "Влияние температуры воды на усвояемость кормов у сомовых",
+            authors: "Никитина Л.Р., Борисов В.К.",
+            year: 2024,
+            category: "Кормление",
+            source: "Aquaculture Research (пер. на рус.), 2024",
+            abstract: "Зависимость коэффициента усвояемости корма от температуры воды у клариевого сома. Практические рекомендации по режиму кормления.",
+            pdfFile: "docs/nikitina-2024-catfish.pdf",
+            pdfName: "ПРОТЭКО-Никитина-2024-сомовые.pdf",
+            sourceUrl: "https://www.sciencedirect.com/science/article/pii/0000000000000005"
+        }
+    ];
+
+    /* =====================================================
+       РЕНДЕРИНГ И ФИЛЬТРАЦИЯ
+       ===================================================== */
+    const grid = document.getElementById('library-grid');
+    const searchInput = document.getElementById('search');
+    const controls = document.querySelector('.lib-controls');
+
+    const iconDownload = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+    const iconLink = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+
+    function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function paperCard(p) {
+        const hasPdf = p.pdfFile && p.pdfFile.trim() !== '';
+        const hasSource = p.sourceUrl && p.sourceUrl.trim() !== '';
+        return `
+            <div class="paper">
+                <div class="paper-meta">
+                    <span class="badge">${esc(p.category)}</span>
+                    <span>${esc(p.year)}</span>
+                </div>
+                <h3>${esc(p.title)}</h3>
+                <div class="authors">${esc(p.authors)}</div>
+                <div class="source">${esc(p.source)}</div>
+                <p class="abstract">${esc(p.abstract)}</p>
+                <div class="paper-actions">
+                    ${hasPdf ? `
+                        <a class="btn btn-download"
+                           href="${esc(p.pdfFile)}"
+                           download="${esc(p.pdfName || 'paper.pdf')}">
+                            ${iconDownload} Скачать PDF
+                        </a>` : ''}
+                    ${hasSource ? `
+                        <a class="btn btn-source"
+                           href="${esc(p.sourceUrl)}"
+                           target="_blank" rel="noopener noreferrer">
+                            ${iconLink} Первоисточник
+                        </a>` : ''}
+                </div>
+            </div>
+        `;
+    }
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    function render() {
+        const q = searchQuery.toLowerCase().trim();
+        const list = papers.filter(p => {
+            const matchCat = activeCategory === 'all' || p.category === activeCategory;
+            const matchSearch = !q ||
+                p.title.toLowerCase().includes(q) ||
+                p.authors.toLowerCase().includes(q) ||
+                p.abstract.toLowerCase().includes(q);
+            return matchCat && matchSearch;
+        });
+
+        grid.innerHTML = list.length
+            ? list.map(paperCard).join('')
+            : '<div class="no-results">Ничего не найдено. Попробуйте изменить запрос.</div>';
+    }
+
+    function buildFilters() {
+        const cats = ['all', ...new Set(papers.map(p => p.category))];
+        controls.querySelectorAll('.filter-btn').forEach((b, i) => { if (i > 0) b.remove(); });
+        const allBtn = controls.querySelector('.filter-btn');
+        allBtn.dataset.filter = 'all';
+        allBtn.textContent = 'Все';
+
+        cats.slice(1).forEach(cat => {
+            const btn = document.createElement('button');
+            btn.className = 'filter-btn';
+            btn.dataset.filter = cat;
+            btn.textContent = cat;
+            controls.appendChild(btn);
+        });
+
+        controls.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                controls.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCategory = btn.dataset.filter;
+                render();
+            });
+        });
+    }
+
+    searchInput.addEventListener('input', e => {
+        searchQuery = e.target.value;
+        render();
+    });
+
+    buildFilters();
+    render();
+    </script>
+
+</body>
+</html>
